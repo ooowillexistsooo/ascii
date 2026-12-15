@@ -1,26 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.background {
+  z-index: -1;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.box {
+  border: 1px dotted #b4befe;
+  padding: 6px;
+  width: 50%;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.container {
+  display: flex;
+}
+
+.page {
+  text-align: center;
+}
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee-scroll 12s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-100%);
   }
 }
 
+.faq {
+  margin: 0 auto;
+  width: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgb(30, 30, 46);
+  color: #cdd6f4;
+  font-family: "Anonymous Pro", monospace;
+  margin: 8px;
+}
+
+a {
+  color: #89dceb;
+  text-decoration: wavy underline 1px;
+}
+
+div.button {
+  border: 2px solid;
+  background-color: #6c7086;
+  color: #a6adc8;
+  cursor: pointer;
+  width: 350px;
+}
+
+input.rsvp {
+  background-color: rgb(30, 30, 46);
+  border: #b4befe solid 3px;
+  border-radius: 3px;
+  width: 300px;
+  height: 30px;
+  font-size: 16px;
+  color: #b4befe;
+  font-family: "Anonymous Pro", monospace;
+  padding: 7px;
+  box-sizing: content-box;
+}
+
+button.rsvp {
+  width: 50px;
+  height: 38px;
+  font-family: "Anonymous Pro", monospace;
+  background-color: #313244;
+  border: #b4befe solid 3px;
+  color: #b4befe;
+}
+
+.warning {
+  border: #fab387 solid 2px;
+  background-color: #f9e2af;
+  color: #313244;
+  width: 700px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+pre.warn {
+  padding-right: 3px;
+  text-align: left;
+  margin: 0 auto;
+  width: 100px;
+}
+
+a.warn {
+  color: #6c7086;
+}
+
+@media (max-width: 760px) {
+  .warning {
+    width: calc(100% - 20px);
+  }
+
+  .faq {
+    flex-direction: column;
+  }
+
+  .faq .box {
+    width: 100%;
+  }
+
+  input.rsvp {
+    width: min(300px, calc(100vw - 90px));
+  }
+
+  pre {
+    white-space: pre;
+    overflow-x: auto;
+  }
 }
